@@ -1,0 +1,41 @@
+[
+  {
+    "id": "sample_en_001",
+    "topic": "reporting_information",
+    "language": "en",
+    "question": "How can I find information about reporting and support?",
+    "answer": "[SAMPLE - NOT VERIFIED] Replace this with reviewed information about reporting and support options.",
+    "keywords": ["reporting", "report", "support", "help", "information"],
+    "source_name": "TO BE ADDED BY NEJAT",
+    "source_url": "TO BE ADDED BY NEJAT",
+    "reviewed_by": "",
+    "reviewed_at": "",
+    "approved": false
+  },
+  {
+    "id": "sample_am_001",
+    "topic": "reporting_information",
+    "language": "am",
+    "question": "[SAMPLE - NOT REVIEWED] ስለ ሪፖርት እና ድጋፍ መረጃ",
+    "answer": "[ናሙና - አልተረጋገጠም] ይህንን በተረጋገጠ መረጃ ይተኩ።",
+    "keywords": ["ሪፖርት", "ድጋፍ", "መረጃ"],
+    "source_name": "TO BE ADDED BY NEJAT",
+    "source_url": "TO BE ADDED BY NEJAT",
+    "reviewed_by": "",
+    "reviewed_at": "",
+    "approved": false
+  },
+  {
+    "id": "sample_om_001",
+    "topic": "reporting_information",
+    "language": "om",
+    "question": "[SAMPLE - NOT REVIEWED] Odeeffannoo gabaasaa fi deeggarsaa",
+    "answer": "[NAMOOTA - HIN RAAWWATAMNE] Kana odeeffannoo mirkanaa'een bakkeessi.",
+    "keywords": ["gabaasa", "deeggarsa", "odeeffannoo"],
+    "source_name": "TO BE ADDED BY NEJAT",
+    "source_url": "TO BE ADDED BY NEJAT",
+    "reviewed_by": "",
+    "reviewed_at": "",
+    "approved": false
+  }
+]

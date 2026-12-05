@@ -1,0 +1,23 @@
+{
+  "_note": "Amharic and Afaan Oromo entries are PLACEHOLDERS for testing. Nejat must supply reviewed text before any real use. Do not show them as finished guidance.",
+  "urgent": {
+    "en": "If you are in immediate danger, please contact your local emergency services or a trusted person nearby right now. Mishg is not an emergency service and this assistant cannot send help. Please see the verified support information on this site.",
+    "am": "[TEST PLACEHOLDER - NOT REVIEWED] Mishg is not an emergency service. If you are in immediate danger, contact local emergency services or a trusted person.",
+    "om": "[TEST PLACEHOLDER - NOT REVIEWED] Mishg is not an emergency service. If you are in immediate danger, contact local emergency services or a trusted person."
+  },
+  "no_info": {
+    "en": "I do not have verified information about that yet. Please see the verified support information on this site.",
+    "am": "[TEST PLACEHOLDER - NOT REVIEWED] I do not have verified information about that yet.",
+    "om": "[TEST PLACEHOLDER - NOT REVIEWED] I do not have verified information about that yet."
+  },
+  "private_case": {
+    "en": "I cannot access any reports or case information, and I cannot look up or discuss private cases. I can only share general, verified information.",
+    "am": "[TEST PLACEHOLDER - NOT REVIEWED] I cannot access any reports or case information.",
+    "om": "[TEST PLACEHOLDER - NOT REVIEWED] I cannot access any reports or case information."
+  },
+  "disclaimer": {
+    "en": "This assistant shares general verified information only. It is not an emergency service, not legal advice, and cannot access private reports.",
+    "am": "[TEST PLACEHOLDER - NOT REVIEWED] General information only. Not an emergency service or legal advice.",
+    "om": "[TEST PLACEHOLDER - NOT REVIEWED] General information only. Not an emergency service or legal advice."
+  }
+}

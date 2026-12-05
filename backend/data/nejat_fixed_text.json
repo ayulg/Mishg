@@ -1,0 +1,32 @@
+{
+  "_status": "DRAFT - needs native speaker review (am, om) before demo",
+  "emergency": {
+    "title": {
+      "en": "Emergency help",
+      "am": "አስቸኳይ እርዳታ",
+      "om": "Gargaarsa ariifachiisaa"
+    },
+    "message": {
+      "en": "If you are in danger right now, call one of the numbers below.",
+      "am": "አሁን አደጋ ላይ ከሆኑ ከታች ካሉት ቁጥሮች በአንዱ ይደውሉ።",
+      "om": "Yoo amma balaa keessa jirta ta'e, lakkoofsa bilbilaa armaan gadii keessaa tokko bilbili."
+    }
+  },
+  "hotlines": [
+    { "number": "991",  "name": { "en": "VERIFY", "am": "VERIFY", "om": "VERIFY" } },
+    { "number": "7711", "name": { "en": "VERIFY", "am": "VERIFY", "om": "VERIFY" } },
+    { "number": "8844", "name": { "en": "VERIFY", "am": "VERIFY", "om": "VERIFY" } },
+    { "number": "9043", "name": { "en": "VERIFY", "am": "VERIFY", "om": "VERIFY" } },
+    { "number": "8797", "name": { "en": "VERIFY", "am": "VERIFY", "om": "VERIFY" } }
+  ],
+  "consent": {
+    "data_storage": {
+      "en": "Your report is saved only if you choose to save it. You can delete it at any time.",
+      "am": "ሪፖርትዎ የሚቀመጠው ለማስቀመጥ ከመረጡ ብቻ ነው። በማንኛውም ጊዜ መሰረዝ ይችላሉ።",
+      "om": "Gabaasni kee kan kuufamu yoo ati kuusuu filatte qofa. Yeroo kamiyyuu haquu dandeessa."
+    }
+  },
+  "quick_exit": {
+    "label": { "en": "Exit now", "am": "አሁን ውጣ", "om": "Amma ba'i" }
+  }
+}
