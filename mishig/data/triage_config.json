@@ -1,0 +1,209 @@
+{
+  "_note": "Urgency only. Only danger_now and ongoing set the band. Skipped answers are never treated as danger. Am/om labels need native-speaker review.",
+  "version": "draft-2-urgency-only",
+  "questions": [
+    {
+      "id": "danger_now",
+      "optional": true,
+      "text": {
+        "en": "Are you in danger right now?",
+        "am": "አሁን አደጋ ላይ ነዎት?",
+        "om": "Amma balaa keessa jirtuu?"
+      },
+      "options": [
+        {
+          "value": "yes",
+          "en": "Yes",
+          "am": "አዎ",
+          "om": "Eeyyee"
+        },
+        {
+          "value": "no",
+          "en": "No",
+          "am": "አይደለሁም",
+          "om": "Lakki"
+        },
+        {
+          "value": "not_sure",
+          "en": "Not sure",
+          "am": "እርግጠኛ አይደለሁም",
+          "om": "Mirkaneeffachuu hin dandeenye"
+        }
+      ],
+      "use": "urgency"
+    },
+    {
+      "id": "ongoing",
+      "optional": true,
+      "text": {
+        "en": "Is the harm still happening?",
+        "am": "ጉዳቱ አሁንም እየቀጠለ ነው?",
+        "om": "Miidhaan sun ammallee itti fufaa jiraa?"
+      },
+      "options": [
+        {
+          "value": "yes",
+          "en": "Yes",
+          "am": "አዎ",
+          "om": "Eeyyee"
+        },
+        {
+          "value": "no",
+          "en": "No",
+          "am": "አይደለም",
+          "om": "Lakki"
+        },
+        {
+          "value": "not_sure",
+          "en": "Not sure",
+          "am": "እርግጠኛ አይደለሁም",
+          "om": "Mirkaneeffachuu hin dandeenye"
+        }
+      ],
+      "use": "urgency"
+    },
+    {
+      "id": "accused",
+      "optional": true,
+      "text": {
+        "en": "Who is the person who harmed you?",
+        "am": "ጉዳት ያደረሰው ማነው?",
+        "om": "Namni isin miidhe eenyu?"
+      },
+      "options": [
+        {
+          "value": "staff",
+          "en": "University staff",
+          "am": "የዩኒቨርሲቲ ሠራተኛ",
+          "om": "Hojjetaa yuunivarsiitii"
+        },
+        {
+          "value": "student",
+          "en": "Student",
+          "am": "ተማሪ",
+          "om": "Barataa"
+        },
+        {
+          "value": "other",
+          "en": "Someone else",
+          "am": "ሌላ ሰው",
+          "om": "Nama biraa"
+        },
+        {
+          "value": "prefer_not_to_say",
+          "en": "Prefer not to say",
+          "am": "መናገር አልፈልግም",
+          "om": "Himuu hin barbaadu"
+        }
+      ],
+      "use": "context_only"
+    },
+    {
+      "id": "evidence",
+      "optional": true,
+      "text": {
+        "en": "Do you have evidence you could share (messages, photos, notes)?",
+        "am": "ማካፈል የሚችሉት ማስረጃ (መልዕክት፣ ፎቶ፣ ማስታወሻ) አለዎት?",
+        "om": "Ragaa qooduu dandeessan (ergaa, suuraa, yaadannoo) qabduu?"
+      },
+      "options": [
+        {
+          "value": "yes",
+          "en": "Yes",
+          "am": "አዎ",
+          "om": "Eeyyee"
+        },
+        {
+          "value": "no",
+          "en": "No",
+          "am": "የለኝም",
+          "om": "Lakki"
+        },
+        {
+          "value": "not_sure",
+          "en": "Not sure",
+          "am": "እርግጠኛ አይደለሁም",
+          "om": "Mirkaneeffachuu hin dandeenye"
+        }
+      ],
+      "use": "routing_only"
+    },
+    {
+      "id": "support",
+      "optional": true,
+      "text": {
+        "en": "What support do you want?",
+        "am": "ምን ዓይነት ድጋፍ ይፈልጋሉ?",
+        "om": "Deeggarsa akkamii barbaaddu?"
+      },
+      "options": [
+        {
+          "value": "counselling",
+          "en": "Counselling",
+          "am": "የምክር አገልግሎት",
+          "om": "Gorsa"
+        },
+        {
+          "value": "lawyer",
+          "en": "Lawyer",
+          "am": "ጠበቃ",
+          "om": "Abukaatoo"
+        },
+        {
+          "value": "both",
+          "en": "Both",
+          "am": "ሁለቱንም",
+          "om": "Lameenuu"
+        },
+        {
+          "value": "not_sure",
+          "en": "Not sure",
+          "am": "እርግጠኛ አይደለሁም",
+          "om": "Mirkaneeffachuu hin dandeenye"
+        }
+      ],
+      "use": "routing_only"
+    }
+  ],
+  "minimum_response_for_every_band": [
+    "acknowledgement",
+    "safety_information",
+    "service_directory",
+    "choice_of_next_step"
+  ],
+  "band_purpose": "A band only decides the order a case officer sees requests in. It never limits what support a person is shown.",
+  "status": "DRAFT - not approved. Needs review by Marta and a safeguarding or support professional.",
+  "urgency_rules": {
+    "IMMEDIATE": {
+      "danger_now": [
+        "yes",
+        "not_sure"
+      ]
+    },
+    "HIGH": {
+      "ongoing": [
+        "yes"
+      ]
+    },
+    "MEDIUM": {
+      "ongoing": [
+        "not_sure"
+      ]
+    },
+    "STANDARD": "everything else, including skipped answers"
+  },
+  "never_used_for_ordering": [
+    "accused",
+    "evidence",
+    "support"
+  ],
+  "skipping_is_not_danger": true,
+  "response_schema": {
+    "band": "IMMEDIATE|HIGH|MEDIUM|STANDARD",
+    "show": "list of response blocks, emergency_text first for IMMEDIATE",
+    "routing": {
+      "support": "string or null",
+      "evidence_available": "bool"
+    }
+  }
+}

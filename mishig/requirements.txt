@@ -1,0 +1,4 @@
+# Python 3.11 or newer. Merge into the project's shared requirements file (one file, not several).
+pytest>=8,<9
+pandas>=2.2,<4
+openpyxl>=3.1,<4

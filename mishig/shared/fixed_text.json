@@ -1,0 +1,33 @@
+{
+  "emergency": {
+    "en": "If you are in danger right now, move to a safe place if you can and contact your local emergency services or someone you trust nearby. This tool cannot send help.",
+    "am": "አሁን አደጋ ላይ ከሆኑ፣ ከቻሉ ወደ ደህንነቱ የተጠበቀ ቦታ ይሂዱ፤ የአካባቢዎን የአደጋ ጊዜ አገልግሎት ወይም በአቅራቢያዎ ያለ የሚያምኑትን ሰው ያግኙ። ይህ መሣሪያ እርዳታ መላክ አይችልም።",
+    "om": "Yoo amma balaa keessa jirtan, yoo danda'ame iddoo nageenya qabuutti deemaa; tajaajila yeroo balaa naannoo keessanii ykn nama amantan dhiyoo jiru quunnamaa. Meeshaan kun gargaarsa erguu hin danda'u.",
+    "review": "needs native-speaker review"
+  },
+  "hotlines": {
+    "en": "Free helplines: 7711 - Ethiopian Women Lawyers Association legal and GBV support line (Amharic, Afaan Oromo, Tigrigna). Police: 991. These numbers are still being confirmed.",
+    "am": "ነፃ የስልክ መስመሮች፦ 7711 — የኢትዮጵያ ሴት ጠበቆች ማኅበር የሕግና የጾታዊ ጥቃት ድጋፍ መስመር (በአማርኛ፣ በኦሮምኛ፣ በትግርኛ)። ፖሊስ፦ 991። እነዚህ ቁጥሮች አሁንም እየተረጋገጡ ነው።",
+    "om": "Bilbila bilisaa: 7711 - sararri deeggarsa seeraa fi miidhaa saalaa Waldaa Abukaatoo Dubartootaa Itiyoophiyaa (Afaan Amaaraa, Afaan Oromoo, Tigrigna). Poolisii: 991. Lakkoofsonni kunneen ammallee ni mirkaneeffamaa jiru.",
+    "review": "UNVERIFIED - verify before demo"
+  },
+  "consent_level1": {
+    "en": "This is your private record. You choose what to add. It is not sent to anyone unless you choose to share it. You do not have to prove anything.",
+    "am": "ይህ የእርስዎ የግል መዝገብ ነው። የሚጨምሩትን እርስዎ ይመርጣሉ። እርስዎ ካልመረጡ ለማንም አይላክም። ምንም ማረጋገጥ አይጠበቅብዎትም።",
+    "om": "Kun galmee dhuunfaa keessanii dha. Wanta itti dabaltan isin filattu. Isin yoo hin filatin nama kamiifuu hin ergamu. Homaa mirkaneessuun isin irraa hin eegamu.",
+    "review": "needs native-speaker review",
+    "blocked_until": "Marta confirms storage, authorization and access control really guarantee this statement. Do not publish before then."
+  },
+  "consent_level2": {
+    "en": "If you send this request, a case officer will see your answers and how to reach you. Nobody will judge whether you are believed. Every request gets the same basic help. You can stop at any time before sending.",
+    "am": "ይህን ጥያቄ ከላኩ አንድ የጉዳይ ኦፊሰር መልሶችዎን እና እንዴት እንደሚያገኙዎት ያያል። እርስዎ ታምነዋል ወይስ አልታመኑም የሚል ፍርድ አይሰጥም። ማንኛውም ጥያቄ ተመሳሳይ መሠረታዊ እገዛ ያገኛል። ከመላክዎ በፊት በማንኛውም ጊዜ ማቆም ይችላሉ።",
+    "om": "Gaaffii kana yoo ergitan, ogeessi dhimmaa deebii keessanii fi akkamitti isin quunnamuu akka dandaa'u ni arga. Namni tokko isin amanamtu moo hin amanamnu jedhee hin murteessu. Gaaffiin hundi gargaarsa bu'uuraa wal fakkaataa argata. Osoo hin ergin yeroo kamittuu dhaabuu dandeessu.",
+    "review": "needs native-speaker review"
+  },
+  "chat_privacy_warning": {
+    "en": "Please do not type your name, phone number, ID or other identifying details in this chat. Keep it general.",
+    "am": "እባክዎ ስምዎን፣ ስልክ ቁጥርዎን፣ መታወቂያዎን ወይም ሌላ መለያ መረጃ በዚህ ውይይት አይጻፉ።",
+    "om": "Maaloo maqaa keessan, lakkoofsa bilbilaa, eenyummaa ykn odeeffannoo biraa isin addaan baasu haasaa kana keessatti hin barreessinaa.",
+    "review": "needs native-speaker review"
+  }
+}
