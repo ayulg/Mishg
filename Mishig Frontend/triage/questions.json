@@ -1,0 +1,220 @@
+[
+  {
+    "id": "danger",
+    "label": {
+      "en": "Are you in immediate danger?",
+      "am": "አሁን አደጋ ላይ ነዎት?",
+      "om": "Amma balaa keessa jirtaa?"
+    },
+    "options": [
+      {
+        "value": "yes",
+        "label": {
+          "en": "Yes",
+          "am": "አዎ",
+          "om": "Eeyyee"
+        }
+      },
+      {
+        "value": "no",
+        "label": {
+          "en": "No",
+          "am": "አይ",
+          "om": "Lakki"
+        }
+      },
+      {
+        "value": "skip",
+        "label": {
+          "en": "Prefer not to answer",
+          "am": "መመለስ አልፈልግም",
+          "om": "Deebisuu hin barbaadu"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ongoing",
+    "label": {
+      "en": "Is the harm ongoing?",
+      "am": "ጉዳቱ እየቀጠለ ነው?",
+      "om": "Miidhaan itti fufaa jiraa?"
+    },
+    "options": [
+      {
+        "value": "yes",
+        "label": {
+          "en": "Yes",
+          "am": "አዎ",
+          "om": "Eeyyee"
+        }
+      },
+      {
+        "value": "no",
+        "label": {
+          "en": "No",
+          "am": "አይ",
+          "om": "Lakki"
+        }
+      },
+      {
+        "value": "skip",
+        "label": {
+          "en": "Prefer not to answer",
+          "am": "መመለስ አልፈልግም",
+          "om": "Deebisuu hin barbaadu"
+        }
+      }
+    ]
+  },
+  {
+    "id": "accused",
+    "label": {
+      "en": "What is the role of the person involved?",
+      "am": "የተጠቀሰው ሰው ሚና ምንድን ነው?",
+      "om": "Gaheen nama dhimmicha keessa jiruu maali?"
+    },
+    "options": [
+      {
+        "value": "staff",
+        "label": {
+          "en": "Staff member",
+          "am": "ሰራተኛ",
+          "om": "Hojjetaa"
+        }
+      },
+      {
+        "value": "student",
+        "label": {
+          "en": "Student",
+          "am": "ተማሪ",
+          "om": "Barataa"
+        }
+      },
+      {
+        "value": "other",
+        "label": {
+          "en": "Other or unsure",
+          "am": "ሌላ ወይም አላውቅም",
+          "om": "Kan biraa ykn hin beeku"
+        }
+      },
+      {
+        "value": "skip",
+        "label": {
+          "en": "Prefer not to answer",
+          "am": "መመለስ አልፈልግም",
+          "om": "Deebisuu hin barbaadu"
+        }
+      }
+    ]
+  },
+  {
+    "id": "evidence",
+    "label": {
+      "en": "Do you have evidence you wish to mention?",
+      "am": "ሊጠቅሱት የሚፈልጉት ማስረጃ አለ?",
+      "om": "Ragaa kaasuu barbaaddu qabdaa?"
+    },
+    "options": [
+      {
+        "value": "yes",
+        "label": {
+          "en": "Yes",
+          "am": "አዎ",
+          "om": "Eeyyee"
+        }
+      },
+      {
+        "value": "no",
+        "label": {
+          "en": "No",
+          "am": "አይ",
+          "om": "Lakki"
+        }
+      },
+      {
+        "value": "skip",
+        "label": {
+          "en": "Prefer not to answer",
+          "am": "መመለስ አልፈልግም",
+          "om": "Deebisuu hin barbaadu"
+        }
+      }
+    ]
+  },
+  {
+    "id": "support",
+    "label": {
+      "en": "What support would you prefer?",
+      "am": "ምን ዓይነት ድጋፍ ይፈልጋሉ?",
+      "om": "Deeggarsa akkamii barbaadda?"
+    },
+    "options": [
+      {
+        "value": "information",
+        "label": {
+          "en": "Information and reporting guidance",
+          "am": "መረጃ እና የቅሬታ መመሪያ",
+          "om": "Odeeffannoo fi qajeelfama gabaasaa"
+        }
+      },
+      {
+        "value": "counselling",
+        "label": {
+          "en": "Counselling or psychological support",
+          "am": "የስነ ልቦና ድጋፍ",
+          "om": "Gorsa ykn deeggarsa xiinsammuu"
+        }
+      },
+      {
+        "value": "legal",
+        "label": {
+          "en": "Legal assistance",
+          "am": "የህግ ድጋፍ",
+          "om": "Deeggarsa seeraa"
+        }
+      },
+      {
+        "value": "medical",
+        "label": {
+          "en": "Medical referral",
+          "am": "የህክምና ሪፈራል",
+          "om": "Dabarsa tajaajila fayyaa"
+        }
+      },
+      {
+        "value": "safety",
+        "label": {
+          "en": "Safety planning or shelter referral",
+          "am": "የደህንነት እቅድ ወይም የመጠለያ ሪፈራል",
+          "om": "Karoora nageenyaa ykn dabarsa bakka jireenyaa"
+        }
+      },
+      {
+        "value": "officer",
+        "label": {
+          "en": "Speak with a case officer",
+          "am": "ከጉዳይ ባለሙያ ጋር መነጋገር",
+          "om": "Hojjetaa dhimmaa waliin haasa’i"
+        }
+      },
+      {
+        "value": "other",
+        "label": {
+          "en": "Other or unsure",
+          "am": "ሌላ ወይም አላውቅም",
+          "om": "Kan biraa ykn hin beeku"
+        }
+      },
+      {
+        "value": "skip",
+        "label": {
+          "en": "Prefer not to answer",
+          "am": "መመለስ አልፈልግም",
+          "om": "Deebisuu hin barbaadu"
+        }
+      }
+    ]
+  }
+]

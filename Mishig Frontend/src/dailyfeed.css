@@ -1,0 +1,23 @@
+/* DailyFeed only: keep the existing Mishig styles untouched. */
+.dailyfeed { min-height: 100vh; min-height: 100dvh; background: #101513; color: #f4f8f6; font-family: system-ui, sans-serif; }
+.dailyfeed .df-header { position: sticky; top: 0; z-index: 30; background: #101513; border-bottom: 1px solid #2c3732; padding-top: env(safe-area-inset-top); }
+.dailyfeed .df-header-inner { max-width: 1180px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px clamp(14px, 4vw, 36px); }
+.dailyfeed .df-brand { display: flex; gap: 9px; align-items: center; font-weight: 800; font-size: clamp(19px, 3vw, 25px); }
+.dailyfeed .df-brand span { display: grid; place-items: center; background: #b5e5ca; color: #162b21; border-radius: 10px; width: 34px; height: 34px; font-size: 15px; }
+.dailyfeed .df-tools { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.dailyfeed .df-tools select, .dailyfeed .df-more { min-height: 48px; color: #f4f8f6; background: #202b25; border: 1px solid #45544b; border-radius: 10px; font: inherit; }
+.dailyfeed .df-tools select { max-width: 150px; padding: 6px 8px; font-size: 16px; }
+.dailyfeed .df-more { width: 48px; padding: 0; font-size: 27px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.dailyfeed .df-more:hover { background: #35463b; }
+.dailyfeed :is(button, select, video):focus-visible { outline: 3px solid #b5e5ca; outline-offset: 3px; }
+.dailyfeed .df-main { width: 100%; max-width: 1180px; margin: auto; padding: clamp(22px, 4vw, 44px) clamp(14px, 4vw, 36px) 40px; }
+.dailyfeed .df-intro { margin-bottom: 24px; }
+.dailyfeed .df-intro h1 { font-size: clamp(25px, 4vw, 38px); line-height: 1.25; margin: 0 0 8px; }
+.dailyfeed .df-intro p { color: #b9c9c0; }
+.dailyfeed .df-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.dailyfeed .df-card { min-width: 0; overflow: hidden; border: 1px solid #344139; border-radius: 16px; background: #1b2420; }
+.dailyfeed .df-card video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; max-height: 68vh; object-fit: contain; background: #263b32; }
+.dailyfeed .df-card h2 { padding: 14px 16px; font-size: 1.05rem; font-weight: 650; overflow-wrap: anywhere; }
+@media (min-width: 650px) { .dailyfeed .df-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+@media (min-width: 1000px) { .dailyfeed .df-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 360px) { .dailyfeed .df-tools select { max-width: 130px; } }

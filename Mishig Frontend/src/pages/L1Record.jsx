@@ -1,0 +1,23 @@
+import LiveRecord from './LiveRecord.jsx';
+import {useState} from 'react';
+import {PageHead,Status} from '../components/FormParts.jsx';
+import {DEMO} from '../utils/services.js';
+import {createRecord,getRecord,addEntry,deleteRecord} from '../utils/demoCases.js';
+function DemoRecord({t,navigate,language}){
+ const [mode,setMode]=useState('new'),[text,setText]=useState(''),[files,setFiles]=useState([]),[status,setStatus]=useState(''),[record,setRecord]=useState(null),[id,setId]=useState(''),[secret,setSecret]=useState(''),[kind,setKind]=useState('incident');
+ const date=value=>new Intl.DateTimeFormat(language==='om'?'en':language,{dateStyle:'medium',timeStyle:'short'}).format(new Date(value));
+ function reset(){setText('');setFiles([]);setStatus('');}
+ function switchMode(value){reset();setRecord(null);setId('');setSecret('');setKind('incident');setMode(value);}
+ function add(e){const next=[...files,...Array.from(e.target.files||[])];e.target.value='';if(next.length>5||next.some(f=>!f.size||f.size>10*1024*1024||!(/^(image|audio|video)\//.test(f.type)||f.type==='application/pdf'))){setStatus('invalidFiles');return;}setFiles(next);setStatus('');}
+ function save(e){e.preventDefault();if(!DEMO)return;const result=record?addEntry(record.id,record.secret,kind,text.trim(),files):text.trim()?createRecord(text.trim(),files):null;if(!result){setStatus('error');return;}reset();setRecord(result);setMode('view');setKind('incident');setStatus('demoRecordSaved');}
+ function recover(e){e.preventDefault();const found=getRecord(id,secret);if(!found){setStatus('recordNotFound');return;}reset();setRecord(found);setId('');setSecret('');setMode('view');}
+ return <section className="workflow"><PageHead t={t} navigate={navigate} title="level1"/><p>{t('level1Detail')}</p><p className="notice">{t(DEMO?'demoRetention':'secureStoragePending')}</p>
+ {!DEMO?null:<><div className="workflow-actions"><button className="choice" onClick={()=>switchMode('new')}>{t('newRecord')}</button><button className="choice" onClick={()=>switchMode('recover')}>{t('myReports')}</button></div>
+ {mode==='recover'&&<form className="panel form" autoComplete="off" onSubmit={recover}><h2>{t('myReports')}</h2><label>{t('caseId')}<input required value={id} onChange={e=>setId(e.target.value)} /></label><label>{t('privateSecret')}<input type="password" required value={secret} onChange={e=>setSecret(e.target.value)} /></label><button className="chat-button">{t('openRecord')}</button></form>}
+ {record&&<section className="panel form"><h2>{t('caseHistory')}</h2><p>{t('caseId')}: <strong className="break-code">{record.id}</strong></p><details><summary>{t('showSecret')}</summary><p className="break-code">{record.secret}</p><p>{t('secretNote')}</p></details>{record.entries.map((entry,i)=><article className="history-entry" key={i}><strong>{t(entry.kind)}</strong><small>{date(entry.at)}</small><p>{entry.text}</p>{entry.files.map((f,j)=><p key={j}>📎 {f.name}</p>)}</article>)}<p className="notice">{t('integrityNote')}</p><div className="workflow-actions"><button className="choice" onClick={()=>{setKind('retaliation');setMode('append');reset();}}>{t('addRetaliation')}</button><button className="choice" onClick={()=>{setKind('evidence');setMode('append');reset();}}>{t('addEvidence')}</button><button className="choice" onClick={()=>{setKind('incident');setMode('append');reset();}}>{t('addUpdate')}</button><button className="choice" onClick={()=>switchMode('recover')}>{t('lockRecord')}</button></div><details><summary>{t('deleteRecord')}</summary><p>{t('deleteWarning')}</p><button className="danger-outline" onClick={()=>{deleteRecord(record.id,record.secret);switchMode('new');setStatus('demoDeleted');}}>{t('confirmDelete')}</button></details></section>}
+ {(mode==='new'||mode==='append')&&<form className="panel form" onSubmit={save} autoComplete="off"><h2>{t(mode==='new'?'newRecord':kind)}</h2><label>{t('recordText')}<textarea required={kind!=='evidence'} rows={5} maxLength={5000} value={text} onChange={e=>setText(e.target.value)}/></label><label className="choice upload-label">{t('evidence')}<input type="file" multiple accept="image/*,audio/*,video/*,application/pdf" onChange={add}/></label><small>{t('fileNote')}</small>{files.map((f,i)=><div className="file-row" key={i}><span>{f.name}</span><button type="button" onClick={()=>setFiles(old=>old.filter((_,n)=>n!==i))}>{t('remove')}</button></div>)}<button className="chat-button" disabled={kind==='evidence'?!files.length:!text.trim()}>{t('saveDemoRecord')}</button></form>}
+ <Status t={t} status={status}/></>}
+ </section>;
+}
+
+export default function L1Record(props){return DEMO?<DemoRecord {...props}/>:<LiveRecord {...props}/>;}

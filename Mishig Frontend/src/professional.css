@@ -1,0 +1,113 @@
+/* Load after the original styles through Cover.jsx. Scoped overrides preserve existing functions. */
+html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-width: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+img, video { max-width: 100%; height: auto; }
+button, a, input, select, textarea { touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #146ab3; outline-offset: 3px; }
+
+/* Neutral landing page: independent link directory, not a social-network login page. */
+.social-cover { min-height: 100dvh; background: #f6f8f6; color: #243b32; }
+.social-cover .cover-head { padding: 12px max(16px, calc((100% - 960px)/2)); gap: 12px; flex-wrap: wrap; }
+.social-cover .cover-head strong { font-size: 1.25rem; }
+.social-cover .cover-main { width: 100%; max-width: 1000px; padding: clamp(20px, 4vw, 44px) clamp(16px, 4vw, 32px) 24px; }
+.social-cover .language-switcher { margin-bottom: 28px; }
+.social-cover .language-options { max-width: 460px; }
+.social-cover .social-intro { padding: clamp(24px, 5vw, 48px); background: #e5eee8; border: 1px solid #d6e3d9; border-radius: 20px; margin-bottom: 24px; }
+.social-cover .social-intro h1 { margin: 8px 0 12px; font-size: clamp(1.75rem, 4vw, 2.75rem); }
+.social-cover .social-intro p { max-width: 58ch; color: #425a4e; }
+.social-cover .social-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.social-cover .social-link { display: flex; align-items: center; gap: 16px; min-width: 0; min-height: 104px; padding: 20px; background: #fff; border: 1px solid #d9e1dc; border-radius: 16px; text-decoration: none; color: #243b32; box-shadow: 0 4px 14px #1c382508; }
+.social-cover .social-link:hover { border-color: #557c65; }
+.social-cover .social-icon { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: #fff; }
+.social-cover .social-icon svg { width: 32px; height: 32px; }
+.social-cover .instagram { background: linear-gradient(145deg,#703bc0,#c42d75,#d9682e); }
+.social-cover .tiktok { background: #192126; }
+.social-cover .social-link-text { flex: 1; min-width: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.social-cover .social-link-text strong { font-size: 1.15rem; }
+.social-cover .social-link-text small { color: #50645a; }
+.social-cover .social-arrow { font-size: 1.25rem; flex-shrink: 0; }
+.social-cover .social-note { margin-top: 18px; color: #50645a; font-size: .86em; }
+.social-cover .social-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 16px; border-top: 1px solid #d9e1dc; }
+.social-cover .resource-link { min-height: 48px; padding: 8px 12px; border: 0; background: transparent; color: #345b45; text-decoration: underline; text-underline-offset: 3px; font-weight: 650; }
+
+/* Main app: readable content widths, generous spacing and consistent touch targets. */
+.app .header-inner, .app .shell { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
+.app .header-inner { padding-block: 10px; gap: 12px; }
+.app .shell { padding-top: clamp(20px, 3vw, 36px); padding-bottom: 36px; }
+.app .site-header { position: sticky; top: 0; z-index: 100; }
+.app .brand, .app .exit-button { min-height: 48px; }
+.app .exit-button { max-width: 100%; justify-content: center; overflow-wrap: anywhere; }
+.app .tools { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; gap: 14px; margin-bottom: 24px; }
+.app .language-switcher { min-width: 0; margin-bottom: 0; }
+.app .language-options { gap: 8px; max-width: 480px; }
+.app .language-options button { min-height: 48px; padding: 8px 6px; }
+.app .access-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.app .access-tools button { flex: 1 1 auto; min-height: 48px; text-align: center; }
+.app .demo-banner { margin: 0 0 24px; padding: 12px 16px; line-height: 1.5; }
+.app main { min-width: 0; }
+.app .workflow, .app .support-container { width: 100%; max-width: 760px; margin-inline: auto; }
+.app .back-button { margin: 0 0 20px; min-height: 48px; }
+.app h1 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.25; overflow-wrap: anywhere; }
+.app h2 { font-size: 1.25em; line-height: 1.35; }
+.app .hero { min-height: 0; padding: clamp(24px, 4vw, 44px); margin-bottom: 30px; border-radius: 20px; }
+.app .hero p { max-width: 60ch; }
+.app .hero.with-photo { min-height: 220px; background-position: center right; }
+.app .section-heading { margin-bottom: 16px; }
+.app .levels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.app .level-card { min-width: 0; min-height: 112px; padding: 20px; gap: 14px; border-radius: 16px; box-shadow: 0 4px 16px #30213e08; }
+.app .level-content { gap: 8px; }
+.app .help-grid { gap: 16px; margin-top: 24px; grid-template-columns: minmax(0, 1fr); }
+.app .help-card { padding: 20px; min-height: 110px; }
+.app .panel { margin-top: 24px; padding: clamp(18px, 3vw, 32px); border-radius: 16px; min-width: 0; box-shadow: 0 4px 18px #30213e08; }
+.app .form { display: grid; gap: 20px; }
+.app .form label { min-width: 0; overflow-wrap: anywhere; gap: 8px; }
+.app .form input:not([type=checkbox]), .app .form select, .app .form textarea { min-width: 0; width: 100%; min-height: 50px; font-size: max(16px, 1em)!important; padding: 12px; }
+.app .form textarea { min-height: 120px; }
+.app .form .chat-button, .app .form .choice { min-height: 50px; }
+.app .form .chat-button { width: 100%; }
+.app .form .check { align-items: flex-start; }
+.app .form .check input { flex-shrink: 0; margin-top: 2px; }
+.app .id-upload { min-width: 0; margin: 0; padding: 16px; gap: 14px; }
+.app .id-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.app .file-row { flex-wrap: wrap; }
+.app .workflow-actions { gap: 12px; margin-block: 18px; }
+.app .l2-progress { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 20px 0 24px; }
+.app .l2-progress span { min-width: 0; padding: 12px 6px; overflow-wrap: anywhere; font-size: .85em; }
+.app .l2-progress span[aria-current=step] { outline: 2px solid #4d367c; outline-offset: 3px; }
+.app .notice, .app .status { padding: 14px 16px; margin: 18px 0; overflow-wrap: anywhere; }
+/* No decorative image above sensitive forms, even if an earlier CSS rule enabled it. */
+.app .support-banner { display: none !important; }
+.app footer { margin-top: 32px; }
+.app.high-contrast .hero { background-image: none !important; }
+.app.high-contrast .l2-progress span[aria-current=step] { outline-color: #111; }
+
+@media (min-width: 600px) {
+  .social-cover .social-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .app .help-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (min-width: 800px) {
+  .app .tools { grid-template-columns: minmax(0,1fr) auto; }
+  .app .access-tools { justify-content: flex-end; }
+}
+@media (min-width: 1000px) {
+  .app .levels { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+  .app .level-card { flex-direction: column; align-items: flex-start; min-height: 220px; padding: 24px; }
+  .app .level-card .chevron { align-self: flex-end; }
+}
+@media (max-width: 599px) {
+  .app .hero.with-photo { background-image: linear-gradient(#f8f3fce6,#f8f3fcf5),url('/mishig-background.webp'); background-position: center; }
+  .app .level-card { flex-direction: row; align-items: center; }
+  .app .workflow-actions { grid-template-columns: minmax(0,1fr); }
+  .app .header-inner { padding-inline: 12px; }
+}
+@media (max-width: 360px) {
+  .app .id-actions { grid-template-columns: minmax(0,1fr); }
+  .app .brand { font-size: 1.05rem; }
+  .app .exit-button { padding-inline: 8px; font-size: .85em; }
+  .app .level-card { padding: 14px; gap: 10px; }
+  .social-cover .social-link { padding: 14px; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}

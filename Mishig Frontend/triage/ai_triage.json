@@ -1,0 +1,95 @@
+{
+  "_status": "DRAFT - am/om need native speaker review before demo",
+  "_principles": [
+    "Sort by urgency of need, never by credibility of the person.",
+    "Never ask for proof, never ask 'are you sure'.",
+    "Every question can be skipped. Skipping q1 still shows the emergency numbers.",
+    "The highest urgency reached by any answer wins."
+  ],
+  "levels": {
+    "1": { "id": "immediate", "show": ["emergency", "hotlines"] },
+    "2": { "id": "urgent",    "show": ["hotlines", "counselling", "services"] },
+    "3": { "id": "soon",      "show": ["counselling", "services", "legal_info"] },
+    "4": { "id": "info",      "show": ["legal_info", "private_record", "services"] }
+  },
+  "options": {
+    "yes":    { "en": "Yes", "am": "አዎ", "om": "Eeyyee" },
+    "no":     { "en": "No", "am": "አይደለም", "om": "Lakki" },
+    "unsure": { "en": "I'm not sure", "am": "እርግጠኛ አይደለሁም", "om": "Mirkaneeffachuu hin dandeenye" },
+    "skip":   { "en": "I'd rather not answer", "am": "መመለስ አልፈልግም", "om": "Deebisuu hin barbaadu" }
+  },
+  "questions": [
+    {
+      "id": "q1_safe",
+      "text": {
+        "en": "Are you safe right now?",
+        "am": "አሁን ደህንነትዎ የተጠበቀ ነው?",
+        "om": "Amma nageenyi kee eegamaa?"
+      },
+      "options": ["yes", "no", "unsure", "skip"],
+      "sets_level": { "no": 1, "unsure": 1, "skip": 1 }
+    },
+    {
+      "id": "q2_medical",
+      "text": {
+        "en": "Do you need medical care?",
+        "am": "የሕክምና እርዳታ ያስፈልግዎታል?",
+        "om": "Gargaarsa fayyaa barbaaddaa?"
+      },
+      "options": ["yes", "no", "unsure", "skip"],
+      "sets_level": { "yes": 2, "unsure": 2 }
+    },
+    {
+      "id": "q3_when",
+      "text": {
+        "en": "When did this happen?",
+        "am": "ጉዳዩ መቼ ተከሰተ?",
+        "om": "Taateen kun yoom raawwatame?"
+      },
+      "options_custom": {
+        "today":    { "en": "Today", "am": "ዛሬ", "om": "Har'a" },
+        "days":     { "en": "In the last few days", "am": "በቅርብ ቀናት ውስጥ", "om": "Guyyoota dhiyoo keessatti" },
+        "weeks":    { "en": "In recent weeks", "am": "ባለፉት ሳምንታት", "om": "Torban darban keessatti" },
+        "long_ago": { "en": "A long time ago", "am": "ከረጅም ጊዜ በፊት", "om": "Yeroo dheeraa dura" },
+        "ongoing":  { "en": "It is still happening", "am": "አሁንም እየቀጠለ ነው", "om": "Amma iyyuu itti fufeera" }
+      },
+      "sets_level": { "today": 2, "days": 2, "ongoing": 2, "weeks": 3, "long_ago": 4 }
+    },
+    {
+      "id": "q4_contact",
+      "text": {
+        "en": "Can the person who harmed you still reach you (at home, work, or school)?",
+        "am": "የጎዳዎት ሰው አሁንም ሊያገኝዎት ይችላል (በቤት፣ በሥራ ወይም በትምህርት ቤት)?",
+        "om": "Namni si miidhe amma iyyuu si argachuu danda'aa (mana, hojii ykn mana barumsaa)?"
+      },
+      "options": ["yes", "no", "unsure", "skip"],
+      "sets_level": { "yes": 2 }
+    },
+    {
+      "id": "q5_threat",
+      "text": {
+        "en": "Have you been threatened or punished for speaking up?",
+        "am": "ዛቻ ወይም የበቀል እርምጃ ደርሶብዎታል?",
+        "om": "Doorsisaa ykn haaloo bahuun si mudateeraa?"
+      },
+      "options": ["yes", "no", "unsure", "skip"],
+      "sets_level": { "yes": 2 }
+    },
+    {
+      "id": "q6_want",
+      "text": {
+        "en": "What kind of help would you like?",
+        "am": "ምን ዓይነት እርዳታ ይፈልጋሉ?",
+        "om": "Gargaarsa akkamii barbaaddaa?"
+      },
+      "options_custom": {
+        "counselling": { "en": "Talk to a counsellor", "am": "ከአማካሪ ጋር መነጋገር", "om": "Gorsaa waliin haasa'uu" },
+        "legal":       { "en": "Understand legal options", "am": "የሕግ አማራጮችን መረዳት", "om": "Filannoo seeraa hubachuu" },
+        "record":      { "en": "Keep a private record", "am": "ግላዊ መዝገብ መያዝ", "om": "Galmee dhuunfaa qabachuu" },
+        "info":        { "en": "Just information", "am": "መረጃ ብቻ", "om": "Odeeffannoo qofa" }
+      },
+      "sets_level": { "info": 4 }
+    }
+  ],
+  "default_level": 3
+}

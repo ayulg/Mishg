@@ -1,0 +1,34 @@
+.ma-page{width:100%;max-width:1080px;margin-inline:auto;min-width:0;color:inherit;display:grid;gap:14px}
+.ma-intro{font-size:1.06rem;line-height:1.6}
+.ma-notice{background:#f1edf7;border:1px solid #ddd4e9;padding:12px 15px;border-radius:12px;font-size:.92rem;overflow-wrap:anywhere;color:#453656}
+.ma-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.ma-side{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.ma-page button{min-height:48px;max-width:100%;border:1px solid #d9cfe5;background:white;color:#4d2b72;border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+.ma-page button:disabled{opacity:.55;cursor:not-allowed}
+.ma-page button:focus-visible,.ma-page textarea:focus-visible{outline:3px solid #3569a7;outline-offset:2px}
+.ma-side button{text-align:start;font-size:.92rem}
+.ma-chat{border:1px solid #e0d7e9;border-radius:20px;background:white;min-width:0;overflow:hidden;box-shadow:0 8px 30px #43235e12}
+.ma-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:#552781;color:white;flex-wrap:wrap}
+.ma-head button{background:transparent;color:white;border-color:#ffffff85;font-size:.9rem}
+.ma-thread{height:clamp(220px,43vh,440px);overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:18px;overscroll-behavior:contain}
+.ma-message{max-width:88%;padding:12px 16px;border-radius:16px;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.6}
+.ma-message small{display:block;font-weight:700;font-size:.78rem;margin-bottom:5px}
+.ma-assistant{background:#f1eaf8;color:#352043;align-self:flex-start;border-bottom-left-radius:3px}
+.ma-user{background:#552781;color:white;align-self:flex-end;border-bottom-right-radius:3px}
+.ma-compose{display:grid;gap:12px;padding:16px;border-top:1px solid #e0d7e9}
+.ma-compose form{display:flex;align-items:flex-end;gap:10px;min-width:0}
+.ma-compose textarea{width:100%;min-width:0;resize:vertical;font:inherit;font-size:16px;line-height:1.5;padding:12px;border-radius:12px;border:1px solid #cbbdd8;background:white;color:#251c30}
+.ma-page .ma-send{background:#552781;color:white;flex-shrink:0}
+.ma-page .ma-danger{background:#a52236;color:white;border-color:#a52236}
+.ma-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ma-actions button{display:inline-flex;align-items:center;gap:8px;font-size:.88rem}
+.ma-message .ma-actions{margin-top:8px}
+.ma-audio{display:grid;gap:10px;padding:12px;border:1px solid #ddd4e9;border-radius:12px}
+.ma-audio audio{width:100%;max-width:100%}
+.ma-check{display:flex;align-items:center;gap:10px;line-height:1.4}
+.ma-check input{width:22px;height:22px;flex-shrink:0}
+@media(min-width:850px){.ma-layout{grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:24px}.ma-side{flex-direction:column}}
+@media(max-width:480px){.ma-compose form{flex-direction:column;align-items:stretch}.ma-thread{padding:12px}.ma-message{max-width:96%}.ma-head,.ma-compose{padding:12px}.ma-side button{flex:1 1 130px}}
+.high-contrast .ma-page :is(.ma-chat,.ma-notice,.ma-head,.ma-message,.ma-page button,.ma-compose textarea,.ma-audio){background:#fff;color:#000;border:1px solid #000;box-shadow:none}
+.high-contrast .ma-page button{background:#fff;color:#000;border:1px solid #000}
+.large-text .ma-page textarea{font-size:1.2rem}

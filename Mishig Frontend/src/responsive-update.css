@@ -1,0 +1,32 @@
+/* Mishig: mobile-first workflow and optional locally hosted photographs. */
+html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;min-width:0}
+*,*::before,*::after{box-sizing:border-box}
+button,input,select,textarea{max-width:100%;min-width:0}
+button{min-height:48px;touch-action:manipulation}
+.form input:not([type=checkbox]),.form textarea,.form select{font-size:max(16px,1em)!important;min-height:48px}
+.workflow{max-width:720px;margin:0 auto;width:100%}
+.workflow-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.workflow-actions button{overflow-wrap:anywhere;text-align:center}
+.history-entry{padding:14px;border:1px solid #d8d3e2;border-radius:10px;display:grid;gap:8px;overflow-wrap:anywhere}
+.history-entry p{white-space:pre-wrap}
+.break-code{overflow-wrap:anywhere;word-break:break-word}
+details summary{min-height:44px;cursor:pointer;font-weight:600}
+.danger-outline{border:1px solid #a52236;color:#a52236;background:#fff;border-radius:8px;padding:10px}
+.referral-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.referral-steps li{padding:12px;border:1px solid #d8d3e2;border-radius:8px}
+.referral-steps li.reached{background:#e4f2e9;border-color:#448260;color:#24583a;font-weight:700}
+.l2-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.l2-progress span{min-width:0;overflow-wrap:anywhere}
+.hero{background-color:#eee5f6;min-height:210px;display:flex;flex-direction:column;justify-content:center}
+.hero.with-photo{background-image:linear-gradient(90deg,#f8f3fc 0%,#f8f3fcdb 55%,#f8f3fc55 100%),url('/mishig-background.webp');background-size:cover;background-position:center}
+.support-banner{display:none}
+.support-banner.with-photo{display:block;height:180px;background:#eee5f6 url('/support-background.webp') center/cover no-repeat;border-radius:16px;margin-bottom:16px}
+.high-contrast .hero{background-image:none!important}
+.high-contrast .support-banner{display:none!important}
+.high-contrast .history-entry,.high-contrast .referral-steps li{color:#111;background:#fff;border-color:#111}
+.high-contrast .referral-steps li.reached{color:#fff;background:#111}
+@media(max-width:420px){.workflow-actions{grid-template-columns:1fr}.header-inner{padding-inline:10px}.shell{padding-inline:12px}.form{gap:16px}}
+@media(min-width:768px){.shell,.header-inner{max-width:1120px}.cover-main{max-width:1040px}.cover-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:36px}}
+@media(min-width:950px){.levels{grid-template-columns:repeat(3,minmax(0,1fr))}.level-card{flex-direction:column;align-items:flex-start;min-height:225px}.level-card .chevron{align-self:flex-end}.panel{padding:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
