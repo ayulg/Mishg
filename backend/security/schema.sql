@@ -89,17 +89,12 @@ CREATE TABLE IF NOT EXISTS services (
 
 CREATE TABLE IF NOT EXISTS referrals (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
-    case_id    TEXT REFERENCES cases(id) ON DELETE CASCADE,
-    ticket     TEXT REFERENCES l2_requests(ticket) ON DELETE CASCADE,
-    service_id TEXT NOT NULL,
-    status     TEXT NOT NULL DEFAULT 'sent'
-               CHECK (status IN ('sent','accepted','completed','declined')),
-    day        TEXT NOT NULL DEFAULT (date('now')),
-    status_day TEXT NOT NULL DEFAULT (date('now')),
+    case_id    TEXT NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+    service_id INTEGER NOT NULL REFERENCES services(id),
+    status     TEXT NOT NULL DEFAULT 'suggested'
+               CHECK (status IN ('suggested','sent','accepted','completed')),
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
-    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
-    CHECK ((case_id IS NOT NULL AND ticket IS NULL) OR
-           (case_id IS NULL AND ticket IS NOT NULL))
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 -- Tamper-evident audit log: each row's hash covers the previous row's hash.

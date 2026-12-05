@@ -5,16 +5,16 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-BASE_DIR = Path(__file__).resolve().parents[1]
-load_dotenv(BASE_DIR / ".env")  # one backend-root environment file
+BASE_DIR = Path(__file__).parent
+load_dotenv(BASE_DIR / ".env")  # real environment variables always win over .env
 
 
 def _load_key(name: str) -> bytes:
     raw = os.environ.get(name, "")
     if not raw:
         raise RuntimeError(
-            f"{name} is not set. Run `python -m security.scripts.gen_keys` and "
-            "put the output in the backend-root .env"
+            f"{name} is not set. Run `python security/scripts/gen_keys.py` and "
+            "put the output in security/.env"
         )
     key = base64.urlsafe_b64decode(raw.encode())
     if len(key) != 32:
@@ -35,10 +35,8 @@ class Settings:
 def get_allowed_origins() -> list:
     """Needs no secret keys, so it is safe to call when the app is created."""
     origins = os.environ.get(
-        "CORS_ORIGINS",
-        os.environ.get("ALLOWED_ORIGINS",
+        "ALLOWED_ORIGINS",
         "http://localhost:3000,http://localhost:5173,http://127.0.0.1:5500",
-        ),
     )
     return [o.strip() for o in origins.split(",") if o.strip()]
 
@@ -53,8 +51,7 @@ def get_settings() -> Settings:
         master_key=master,
         identity_key=identity,
         jwt_secret=jwt_secret,
-        database_path=(os.environ.get("DATABASE_PATH") or os.environ.get("MISHIG_DB")
-                   or str(BASE_DIR / "mishig_demo.db")),
+        database_path=os.environ.get("DATABASE_PATH", str(BASE_DIR / "mishig.db")),
         upload_dir=os.environ.get("UPLOAD_DIR", str(BASE_DIR / "uploads")),
         allowed_origins=get_allowed_origins(),
     )

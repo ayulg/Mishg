@@ -11,7 +11,7 @@ from security.db import get_connection
 from security.main import app
 from .conftest import bearer, login
 
-PNG = b"\x89PNG\r\n\x1a\n" + b"synthetic-image-bytes" * 10
+PNG = b"\x89PNG\r\n\x1a\n" + b"fake-image-bytes" * 10
 SECRET_TEXT = "FICTIONAL-STORY-SENTENCE-12345"
 
 
@@ -32,7 +32,7 @@ def verify_by_code(client, case, channel="phone", address="+251900000123"):
     assert client.post("/api/cases/me/verify/confirm", json={"code": code}, headers=h).status_code == 200
 
 
-def share(client, case, contact="CONTACT_TEST_TOKEN"):
+def share(client, case, contact="fake: 0900-000-000"):
     verify_by_code(client, case)
     r = client.post("/api/cases/me/request-contact", json={"contact": contact, "consent": True},
                     headers=bearer(case["token"]))
@@ -104,7 +104,7 @@ def test_retaliation_log_is_encrypted_and_readable_by_owner(client):
 # ================= Level 2: consent =================
 def test_consent_flow_and_withdrawal(client, make_staff):
     c = new_case(client); h = bearer(c["token"])
-    assert client.post("/api/cases/me/request-contact", json={"contact": "CONTACT_TEST_TOKEN", "consent": False}, headers=h).status_code == 400
+    assert client.post("/api/cases/me/request-contact", json={"contact": "fake: 0900-000-000", "consent": False}, headers=h).status_code == 400
     share(client, c)
     t1, _, _ = staff_token(client, make_staff, "case_officer")
     t2, _, _ = staff_token(client, make_staff, "case_officer")
@@ -112,7 +112,7 @@ def test_consent_flow_and_withdrawal(client, make_staff):
     assert any(x["id"] == c["case_id"] for x in q) and "report" not in str(q)
     assert client.post(f"/api/staff/cases/{c['case_id']}/claim", headers=bearer(t1)).status_code == 200
     got = client.get(f"/api/staff/cases/{c['case_id']}", headers=bearer(t1)).json()
-    assert got["report"] == SECRET_TEXT and got["contact"] == "CONTACT_TEST_TOKEN"
+    assert got["report"] == SECRET_TEXT and got["contact"] == "fake: 0900-000-000"
     assert client.get(f"/api/staff/cases/{c['case_id']}", headers=bearer(t2)).status_code == 404   # other officer
     assert client.post(f"/api/staff/cases/{c['case_id']}/claim", headers=bearer(t2)).status_code == 409
 
@@ -199,12 +199,12 @@ def test_role_comes_from_database_not_token(client, make_staff):
 
 
 # ================= login protection =================
-def test_account_lockout_applies_to_real_and_nonexistent_usernames_alike(client, make_staff):
+def test_account_lockout_applies_to_real_and_fake_usernames_alike(client, make_staff):
     u, p, _ = make_staff("case_officer")
     real = [client.post("/api/auth/login", json={"username": u, "password": "wrong-password"}).status_code for _ in range(6)]
     ratelimit._hits.clear()   # separate the per-IP limiter from the per-account lockout under test
-    nonexistent = [client.post("/api/auth/login", json={"username": "no-such-user", "password": "wrong-password"}).status_code for _ in range(6)]
-    assert real == nonexistent == [401] * 5 + [429]                                           # no way to tell them apart
+    fake = [client.post("/api/auth/login", json={"username": "no-such-user", "password": "wrong-password"}).status_code for _ in range(6)]
+    assert real == fake == [401] * 5 + [429]                                                   # no way to tell them apart
     assert client.post("/api/auth/login", json={"username": u, "password": p}).status_code == 429   # even the right password waits
 
 
@@ -268,7 +268,7 @@ def test_upload_validation(client, monkeypatch):
     assert client.post("/api/cases/me/evidence", files={"file": ("x.exe", b"MZ\x90\x00\xff\xfe", "application/octet-stream")}, headers=h).status_code == 415
     assert client.post("/api/cases/me/evidence", files={"file": ("empty.png", b"", "image/png")}, headers=h).status_code == 415
     # the client's claimed type is ignored: an executable renamed .png is still rejected
-    assert client.post("/api/cases/me/evidence", files={"file": ("unknown.bin", b"MZ\x90\x00\xff\xfe", "image/png")}, headers=h).status_code == 415
+    assert client.post("/api/cases/me/evidence", files={"file": ("fake.png", b"MZ\x90\x00\xff\xfe", "image/png")}, headers=h).status_code == 415
 
     monkeypatch.setattr(routes, "MAX_EVIDENCE_FILES", 2)
     for _ in range(2):

@@ -26,8 +26,8 @@ def main() -> None:
                          (username, hash_secret(pw), role))
             print(f"  {username:12} role={role:12} password={pw}")
         conn.commit()
-        create_case(conn, "SYNTHETIC DEMO CASE: fictional report written for the hackathon demo.")
-        print("\nSynthetic Level 1 case seeded.")
+        case_id, code, _ = create_case(conn, "SYNTHETIC DEMO CASE: fictional report written for the hackathon demo.")
+        print(f"\nSynthetic Level 1 case:  {case_id}   access code: {code}")
     finally:
         conn.close()
 

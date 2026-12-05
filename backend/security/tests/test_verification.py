@@ -17,7 +17,7 @@ def start(client, case, channel="phone", address="+251900000123"):
 
 def test_cannot_share_without_verifying_first(client):
     a = new_case(client); b = new_case(client)
-    body = {"contact": "CONTACT_TEST_TOKEN", "consent": True}
+    body = {"contact": "fake contact", "consent": True}
     assert client.post(SHARE, json=body, headers=bearer(a["token"])).status_code == 403
     verify_by_code(client, a)
     assert client.post(SHARE, json=body, headers=bearer(a["token"])).status_code == 200
@@ -27,7 +27,7 @@ def test_cannot_share_without_verifying_first(client):
 def test_code_flow_hides_address_and_tells_officer_only_the_method(client, make_staff):
     c = new_case(client)
     addr = "+251900000999"
-    share_contact = "CONTACT_TEST_CALLBACK"
+    share_contact = "fake: callback after 5pm"
     verify_by_code(client, c, "phone", addr)
     assert client.post(SHARE, json={"contact": share_contact, "consent": True}, headers=bearer(c["token"])).status_code == 200
     assert addr.encode() not in raw_db_bytes()                                       # the verified number is never stored
@@ -97,7 +97,7 @@ def test_fayda_is_off_by_default(client):
 
 def test_fayda_mock_flow_one_open_request_per_person(client, monkeypatch, make_staff):
     monkeypatch.setenv("FAYDA_MODE", "mock")
-    body = {"contact": "CONTACT_TEST_TOKEN", "consent": True}
+    body = {"contact": "fake contact", "consent": True}
     a = new_case(client); b = new_case(client)
     assert client.post(FAYDA, json={"code": "not-a-sandbox-code"}, headers=bearer(a["token"])).status_code == 400
     assert client.post(FAYDA, json={"code": "SANDBOX-person77"}, headers=bearer(a["token"])).json()["method"] == "fayda"

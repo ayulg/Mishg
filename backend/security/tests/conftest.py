@@ -11,8 +11,6 @@ os.environ["DATABASE_PATH"] = os.path.join(_tmp, "test.db")
 os.environ["UPLOAD_DIR"] = os.path.join(_tmp, "uploads")
 os.environ["OTP_MODE"] = "demo"
 os.environ["DEMO_SHOW_OTP"] = "1"   # tests read the code from the response
-os.environ["DEMO_MODE"] = "1"
-os.environ["CONTACT_KEY"] = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode()
 os.environ.pop("FAYDA_MODE", None)
 
 import pytest
