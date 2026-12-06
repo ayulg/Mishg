@@ -174,7 +174,7 @@ def verify_evidence(evidence_id: int, case=Depends(current_case), conn=Depends(g
 # ---------- survivor: Level 2 (her choice) ----------
 @router.post("/cases/me/verify/start", dependencies=[Depends(limit("otp", 5, 3600))])
 def verify_start(body: VerifyStart, case=Depends(current_case)):
-    """Send a one-time code to a phone or email to limit automated repeated requests."""
+    """Send a one-time code to a phone or email. Purpose: make mass fake requests costly."""
     try:
         address = verify.normalize_address(body.channel, body.address)
     except ValueError as e:

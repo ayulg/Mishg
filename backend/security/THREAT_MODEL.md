@@ -16,17 +16,17 @@ Status key: BUILT = in this code and tested | FRONTEND = Kenean's part | PROCESS
 
 ## 3. Data leak (stolen database, backup or server)
 - BUILT: AES-256-GCM for reports, evidence files and retaliation notes; contact details under a separate key; passwords and access codes hashed with Argon2id; logs hold events only, no content or contact details; erasing a case also makes any leftover file unreadable.
-- Residual: for shared (Level 2) cases an attacker who steals BOTH the database and MASTER_KEY can read them; the server sees plaintext while handling a request (browser-side end-to-end encryption PLANNED); metadata such as times and levels is visible. Applicable legal and data-residency requirements are UNVERIFIED and require qualified local review.
+- Residual: for shared (Level 2) cases an attacker who steals BOTH the database and MASTER_KEY can read them; the server sees plaintext while handling a request (browser-side end-to-end encryption PLANNED); metadata such as times and levels is visible. Real deployment must be hosted in Ethiopia (Proclamation 1321/2024) with HTTPS and backups.
 
 ## 4. Account takeover (staff passwords, survivor access codes)
-- BUILT: staff passwords at least 12 characters and hashed with Argon2id; 5 failed attempts lock the username for 15 minutes, applied equally to existing and nonexistent usernames; per-IP rate limits; staff tokens are signed JWTs that expire in 30 minutes, are revoked on logout, and are re-checked against the database on every request (deactivation and role changes act at once; the role is never read from the token); generic error messages; equal work for unknown users to hide timing differences. Survivor access codes have about 80 bits of randomness.
+- BUILT: staff passwords at least 12 characters and hashed with Argon2id; 5 failed attempts lock the username for 15 minutes, applied equally to real and fake usernames; per-IP rate limits; staff tokens are signed JWTs that expire in 30 minutes, are revoked on logout, and are re-checked against the database on every request (deactivation and role changes act at once; the role is never read from the token); generic error messages; equal work for unknown users to hide timing differences. Survivor access codes have about 80 bits of randomness.
 - PLANNED: authenticator-app MFA for staff.
 - Residual: an attacker can deliberately lock a known username for 15 minutes; IP limits are weak behind shared networks; a lost access code cannot be recovered (by design).
 
-## 5. Automated or flooding requests (wasting staff time, hiding requests)
+## 5. Fake or flooding requests (wasting staff time, hiding real cases)
 - BUILT: sharing with the organization (Level 2) needs a one-time code (6 digits, 10 minutes, 5 wrong tries, 3 sends per session, per-IP limits); the code is stored only as a keyed fingerprint and the phone/email is not kept; optional Fayda route limits one open request per verified person without storing her Fayda number; rate limits on creating cases, uploads and logins; evidence count and size limits.
-- Design rule: triage sorts by URGENCY only. Verification validates channel access and never judges a survivor's account.
-- PLANNED: a real SMS/email provider (the demo does not log codes), and a production Fayda agreement.
+- Design rule: triage sorts by URGENCY only, never credibility (Nejat). The platform never labels anyone fake. Verification is about reducing mass abuse, never about doubting her story.
+- PLANNED: a real SMS/email provider (the prototype prints codes to the server console), and a production Fayda agreement.
 - Residual: determined flooding from many numbers or addresses; anyone holding her phone can read her code (it is a risk of the channel, so the interface should suggest a safe number or a new email); SMS sending costs money, so limits matter.
 
 ## 6. Malicious uploads

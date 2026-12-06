@@ -3,18 +3,14 @@
 Prototype. All demo data is synthetic. Not independently audited.
 See THREAT_MODEL.md (top 8 risks) and DEMO_CHECKLIST.md.
 
-## Integration
-
-This package is mounted by the single backend application at `app.main:app`. Do not start a second security server. Configuration is read from the backend-root `.env`.
-
-## Run tests (from backend root)
+## Run (from the repo root)
     python -m venv .venv
     .venv\Scripts\activate                 # Windows   (macOS/Linux: source .venv/bin/activate)
-    pip install -r requirements.txt
-    python -m security.scripts.gen_keys  # prints secret lines; put them in the backend-root .env
-    python -m security.scripts.seed_demo  # synthetic staff + 1 case (passwords shown once)
-    uvicorn app.main:app --no-access-log --workers 1
-    python -m pytest -q
+    pip install -r security/requirements.txt
+    python security/scripts/gen_keys.py    # prints 3 lines; copy them into security/.env
+    python -m security.scripts.seed_demo   # synthetic staff + 1 case (passwords shown once)
+    uvicorn security.main:app --reload --no-access-log   # http://127.0.0.1:8000/docs
+    python -m pytest security/tests -q
 
 ## Who can do what (RBAC)
 | Caller | How they sign in | Can | Cannot |
@@ -34,7 +30,7 @@ Send tokens as header:  `Authorization: Bearer <token>`.  Roles are read from th
 | case token | DELETE /api/cases/me | erase everything (report, evidence, notes, contact) |
 | case token | POST/GET /api/cases/me/retaliation | encrypted retaliation log |
 | case token | POST/GET /api/cases/me/evidence, GET .../evidence/{id}/verify | encrypted evidence, SHA-256, signed receipt, integrity check |
-| case token | POST /api/cases/me/verify/start, POST .../verify/confirm | one-time code to a phone or email to limit automated repeated requests |
+| case token | POST /api/cases/me/verify/start, POST .../verify/confirm | one-time code to a phone or email (makes fake requests costly) |
 | case token | POST /api/cases/me/verify/fayda | OPTIONAL Fayda route (off by default; stub, see fayda.py) |
 | case token | POST /api/cases/me/request-contact | Level 2: consent + contact details (needs verification first) |
 | case token | POST /api/cases/me/withdraw | withdraw consent (officer loses access, contact deleted) |
@@ -57,17 +53,16 @@ Send tokens as header:  `Authorization: Bearer <token>`.  Roles are read from th
 - fayda.py       optional Fayda slot (stub, off by default; no invented endpoints)
 - routes.py      reference endpoints
 
-## Backend-root keys
-
-Run `python -m security.scripts.gen_keys` from the backend root and place the generated `MASTER_KEY`, `IDENTITY_KEY`, `JWT_SECRET`, and `CONTACT_KEY` lines in the backend-root `.env`. Never commit or share the generated values.
+## Check your .env has three keys (without showing them)
+    (Get-Content security\.env | Where-Object { $_ -match '^(MASTER_KEY|IDENTITY_KEY|JWT_SECRET)=.{40,}' }).Count      # should print 3
 
 ## Level 2 verification (how it works)
 1. She asks for a code for a phone or email she chooses (it can be a friend's, or a new address).
 2. A 6-digit code, valid 10 minutes, 5 wrong tries, 3 sends per session. Only a keyed fingerprint is kept, in server memory.
 3. The phone/email is NOT stored afterwards. Staff only learn HOW she was verified (phone, email or fayda), never the number or address used.
 4. Optional Fayda: asks for no personal fields; only a keyed fingerprint of the pseudonymous token is kept, to allow one open request per person. The Fayda number is never stored. Real use needs a relying-party agreement with the National ID Program; the demo uses the mock (FAYDA_MODE=mock).
-5. Real messages must be neutral and must not identify the app or the reason for contact.
-In demo mode codes are not logged. DEMO_SHOW_OTP=1 returns a code in the response for synthetic demos only.
+5. Real messages must be neutral: "Your code is 123456". No app name, no GBV words.
+In demo mode the code prints in the server console. DEMO_SHOW_OTP=1 returns it in the response so a demo needs no phone. Never use that with real people.
 
 ## Known limits (say these honestly in the pitch)
 - Server-side encryption: the server sees plaintext while handling a request. Browser-side end-to-end encryption is the production plan.

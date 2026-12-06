@@ -1,16 +1,16 @@
 """Level 2 verification by one-time code (phone or email).
 
-Purpose: make mass automated requests costly, NOT to prove her story or identity.
+Purpose: make mass fake requests costly, NOT to prove her story or who she is.
 - The code is 6 digits, valid 10 minutes, 5 wrong tries, at most 3 sends per session.
 - Only a keyed fingerprint of the code is kept, in server memory, inside her session.
 - The phone number or email is NOT stored after sending. (Her contact for staff is a
   separate choice she makes when she consents.)
 - Messages must be neutral ("Your code is 123456"): no app name, no GBV words.
 
-DEMO MODE (OTP_MODE=demo, the default) does not send or log the code. Setting
-DEMO_SHOW_OTP=1 returns it in the API response for a synthetic-data demo. NEVER enable
-that outside a synthetic-data demo. A real launch must plug an SMS/email provider into
-deliver()."""
+DEMO MODE (OTP_MODE=demo, the default) prints the code to the server console instead of
+sending anything. Setting DEMO_SHOW_OTP=1 also returns it in the API response so a demo
+needs no phone. NEVER enable that outside a synthetic-data demo. A real launch must plug
+an SMS/email provider into deliver()."""
 import hmac
 import os
 import re
@@ -77,7 +77,7 @@ def _mask(channel: str, address: str) -> str:
 def deliver(channel: str, address: str, code: str) -> None:
     if os.environ.get("OTP_MODE", "demo") != "demo":
         raise RuntimeError("No SMS or email provider is configured.")
-    return  # Demo codes are returned only when DEMO_SHOW_OTP=1; do not log addresses or codes.
+    print(f"[DEMO OTP, synthetic only] to {channel} {_mask(channel, address)}: code {code}", flush=True)
 
 
 def show_demo_code() -> bool:
